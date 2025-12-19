@@ -21,15 +21,6 @@ mongoose.connect(process.env.MONGO_URI);
 
 mongoose.Promise = global.Promise;
 
-// set up rate limiter: maximum of five requests per minute
-var limiter = RateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // max 100 requests per windowMs
-});
-
-// apply rate limiter to all requests
-app.use(limiter);
-
 //middleware for parsing json and x-www-form-urlencoded bodies
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
